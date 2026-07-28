@@ -22,6 +22,7 @@ const DIFFICULTY_CONFIG = {
 
 export default function App() {
   const [currentExerciseId, setCurrentExerciseId] = useState(EXERCISES[0].id);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   const [userCodes, setUserCodes] = useState(() => {
     try {
@@ -139,10 +140,12 @@ export default function App() {
         onOpenDocs={() => setIsDocsOpen(true)}
         onResetProgress={handleResetAllProgress}
         onShowCertificate={() => setIsCertificateOpen(true)}
+        isMobileSidebarOpen={isMobileSidebarOpen}
+        onToggleMobileSidebar={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
       />
 
       {/* Main layout */}
-      <main style={{ padding: '24px 32px 40px', gap: '28px', display: 'flex' }} className="flex-1 mx-auto w-full max-w-[1900px]">
+      <main className="flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 p-3 sm:p-6 lg:p-7 mx-auto w-full max-w-[1900px]">
         
         {/* Sidebar */}
         <Sidebar
@@ -153,50 +156,52 @@ export default function App() {
             setCurrentExerciseId(id);
             setTestResult(null);
           }}
+          isMobileOpen={isMobileSidebarOpen}
+          onCloseMobile={() => setIsMobileSidebarOpen(false)}
         />
 
         {/* Center workspace */}
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '24px' }} className="flex-1 min-w-0 min-h-0">
+        <section className="flex-1 flex flex-col gap-4 lg:gap-6 min-w-0 min-h-0">
           
           {/* Exercise Card */}
-          <div className="glass-panel" style={{ padding: '28px', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px' }}>
+          <div className="glass-panel p-4 sm:p-6 border border-white/10 rounded-2xl">
             {/* Exercise title row */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '20px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }} className="min-w-0">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="relative shrink-0">
                   <div className="h-3 w-3 rounded-full bg-rose-500" />
                   <div className="absolute inset-0 h-3 w-3 rounded-full bg-rose-500 animate-ping opacity-60" />
                 </div>
-                <h2 style={{ fontSize: '16px', fontWeight: 700 }} className="text-white truncate">{currentExercise.title}</h2>
+                <h2 className="text-sm sm:text-base font-bold text-white truncate">{currentExercise.title}</h2>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="shrink-0">
-                <span className={`text-xs px-2.5 py-1 rounded-md font-semibold border ${diff.bg} ${diff.color} ${diff.border}`}>
+              
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <span className={`text-[11px] px-2.5 py-1 rounded-md font-semibold border ${diff.bg} ${diff.color} ${diff.border}`}>
                   {currentExercise.difficulty}
                 </span>
-                <span className="text-xs px-2.5 py-1 rounded-md font-medium bg-slate-800/80 text-slate-400 border border-slate-700/50">
+                <span className="text-[11px] px-2.5 py-1 rounded-md font-medium bg-slate-800/80 text-slate-400 border border-slate-700/50">
                   {currentExercise.category}
                 </span>
-                <span className="text-xs px-2.5 py-1 rounded-md font-medium bg-slate-800/80 text-slate-500 border border-slate-700/50 font-mono">
+                <span className="text-[11px] px-2.5 py-1 rounded-md font-medium bg-slate-800/80 text-slate-400 border border-slate-700/50 font-mono">
                   {currentIndex + 1}/{EXERCISES.length}
                 </span>
               </div>
             </div>
 
             {/* Divider */}
-            <div className="divider" style={{ marginBottom: '20px' }} />
+            <div className="divider mb-4" />
 
             {/* Instructions */}
-            <div className="prose prose-invert max-w-none leading-relaxed" style={{ fontSize: '13px', color: '#cbd5e1' }}>
+            <div className="prose prose-invert max-w-none text-xs sm:text-sm text-slate-300 leading-relaxed overflow-x-auto">
               <div dangerouslySetInnerHTML={{ __html: formatMarkdown(currentExercise.instructions) }} />
             </div>
           </div>
 
           {/* Tab bar */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="flex items-center gap-2 pb-3 border-b border-white/10">
             <button
               onClick={() => setRightTab('tests')}
-              style={{ padding: '8px 16px', borderRadius: '10px', fontSize: '12px', gap: '8px', display: 'flex', alignItems: 'center' }}
-              className={`font-semibold transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                 rightTab === 'tests'
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
@@ -205,10 +210,10 @@ export default function App() {
               <Code2 className="h-4 w-4" />
               Editor & Testes
             </button>
+            
             <button
               onClick={() => setRightTab('inspector')}
-              style={{ padding: '8px 16px', borderRadius: '10px', fontSize: '12px', gap: '8px', display: 'flex', alignItems: 'center' }}
-              className={`font-semibold transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                 rightTab === 'inspector'
                   ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
@@ -217,7 +222,7 @@ export default function App() {
               <RouteIcon className="h-4 w-4" />
               bin/rails routes
               {liveRoutes.length > 0 && (
-                <span className="ml-1 text-[10px] bg-slate-700 text-slate-200 rounded-full px-2 py-0.5 font-mono">
+                <span className="ml-1 text-[10px] bg-slate-800 text-slate-300 rounded-full px-2 py-0.5 font-mono border border-slate-700">
                   {liveRoutes.length}
                 </span>
               )}
@@ -225,7 +230,7 @@ export default function App() {
           </div>
 
           {/* Main editing grid */}
-          <div style={{ display: 'grid', gap: '24px', minHeight: '540px' }} className="flex-1 grid-cols-1 xl:grid-cols-12">
+          <div className="flex-1 grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-6 min-h-[480px]">
 
             {/* Editor column */}
             <div className={`xl:col-span-7 flex flex-col ${rightTab === 'inspector' ? 'hidden xl:flex' : 'flex'}`}>
@@ -240,11 +245,11 @@ export default function App() {
             </div>
 
             {/* Right column */}
-            <div className="xl:col-span-5 flex flex-col" style={{ gap: '24px' }}>
+            <div className="xl:col-span-5 flex flex-col gap-4 lg:gap-6">
               {rightTab === 'tests' ? (
                 <>
                   {/* Test Results takes main space */}
-                  <div style={{ flex: '1 1 0', minHeight: '260px' }}>
+                  <div className="flex-1 min-h-[240px]">
                     <TestResults
                       result={testResult}
                       onNextExercise={handleNextExercise}
@@ -253,13 +258,13 @@ export default function App() {
                   </div>
 
                   {/* Compact Route Inspector below */}
-                  <div style={{ height: '250px', flexShrink: 0 }}>
+                  <div className="h-[240px] shrink-0">
                     <RouteInspector routes={liveRoutes} />
                   </div>
                 </>
               ) : (
                 /* Full-height Inspector */
-                <div className="h-full">
+                <div className="h-full min-h-[350px]">
                   <RouteInspector routes={liveRoutes} />
                 </div>
               )}
@@ -286,7 +291,7 @@ function formatMarkdown(text) {
     .replace(/### (.*?)\n/g, '<h3 style="margin-top:16px; margin-bottom:8px; font-weight:700; color:#fda4af; text-transform:uppercase; letter-spacing:0.05em; font-size:12px; display:flex; align-items:center; gap:6px;">$1</h3>')
     .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#ffffff; font-weight:600;">$1</strong>')
     .replace(/`([^`]+)`/g, '<code style="background:rgba(15,23,42,0.9); border:1px solid rgba(255,255,255,0.1); color:#f43f5e; padding:2px 6px; border-radius:6px; font-family:var(--font-mono); font-size:11px;">$1</code>')
-    .replace(/```ruby\n([\s\S]*?)\n```/g, '<pre style="background:#080d18; border:1px solid rgba(255,255,255,0.1); color:#a7f3d0; font-family:var(--font-mono); font-size:12px; padding:16px; margin:12px 0; border-radius:12px; line-height:1.6; overflow-x:auto;">$1</pre>')
+    .replace(/```ruby\n([\s\S]*?)\n```/g, '<pre style="background:#080d18; border:1px solid rgba(255,255,255,0.1); color:#a7f3d0; font-family:var(--font-mono); font-size:12px; padding:14px; margin:12px 0; border-radius:12px; line-height:1.6; overflow-x:auto;">$1</pre>')
     .replace(/- (.*?)(\n|$)/g, '<div style="display:flex; align-items:flex-start; gap:8px; margin:4px 0;"><span style="color:#f43f5e; margin-top:2px; flex-shrink:0;">▸</span><span>$1</span></div>')
     .replace(/\n/g, '<br />');
 }
