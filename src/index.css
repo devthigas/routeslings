@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --bg-main: #06090f;
+  --bg-card: rgba(12, 18, 30, 0.9);
+  --bg-card-hover: rgba(20, 28, 48, 0.95);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(225, 29, 72, 0.4);
+  
+  --ruby-primary: #f43f5e;
+  --ruby-glow: #e11d48;
+  --ruby-dark: #881337;
+  --ruby-accent: #fb7185;
+  --ruby-subtle: rgba(244, 63, 94, 0.1);
+
+  --success-green: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.2);
+  --warning-amber: #f59e0b;
+  --error-red: #ef4444;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(ellipse at 10% 0%, rgba(225, 29, 72, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(136, 19, 55, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(6, 9, 15, 1) 0%, transparent 100%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+::-webkit-scrollbar-thumb { background: rgba(244, 63, 94, 0.35); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(244, 63, 94, 0.6); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Glass Panels ───────────────────────────── */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.glass-panel-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(244, 63, 94, 0.3);
+  box-shadow: 0 12px 40px -8px rgba(225, 29, 72, 0.2), 0 6px 28px rgba(0,0,0,0.5);
+}
+
+/* ─── Gradients & Text ───────────────────────── */
+.text-gradient-ruby {
+  background: linear-gradient(135deg, #fb7185 0%, #e11d48 50%, #fda4af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Buttons ────────────────────────────────── */
+.btn-ruby {
+  background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px 0 rgba(225, 29, 72, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+}
+.btn-ruby:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px 0 rgba(225, 29, 72, 0.6), inset 0 1px 0 rgba(255,255,255,0.25);
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+}
+.btn-ruby:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px 0 rgba(225, 29, 72, 0.4);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Font Helpers ───────────────────────────── */
+.font-mono { font-family: var(--font-mono); }
+
+/* ─── Verb Badges ────────────────────────────── */
+.verb-get    { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.verb-post   { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+.verb-patch, 
+.verb-put    { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.verb-delete { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+
+/* ─── Syntax Highlight ───────────────────────── */
+.editor-textarea {
+  caret-color: #fb7185;
+}
+
+/* ─── Divider ────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}
